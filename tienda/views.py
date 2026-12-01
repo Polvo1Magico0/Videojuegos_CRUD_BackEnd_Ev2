@@ -92,7 +92,7 @@ def logout_usuario(request):
             except ValueError:
                 pass
 
-        response = render(request, 'registration/logged_out.html')
+        response = redirect('login')
         response.delete_cookie(COOKIE_SESION)
         return response
 
