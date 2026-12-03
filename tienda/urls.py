@@ -1,5 +1,5 @@
 from django.urls import path
-from . import views
+from . import views, api_views
 
 urlpatterns = [
     # Autenticacion web
@@ -14,6 +14,6 @@ urlpatterns = [
     path('eliminar/<int:id>/', views.eliminar_juego, name='eliminar_juego'),
 
     # API REST Videojuegos
-    path('api/videojuegos/', views.VideojuegoApiView.as_view(), name='api_videojuegos'),
-    path('api/videojuegos/<int:id>/', views.VideojuegoDetalleApiView.as_view(), name='api_videojuego_detalle'),
+    path('api/videojuegos/',api_views.VideojuegoApiView.as_view(),name='api_videojuegos'),
+    path('api/videojuegos/<int:id>/',api_views.VideojuegoDetalleApiView.as_view(),name='api_videojuego_detalle'),
 ]
